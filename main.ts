@@ -1,10 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+/*
+  Hinge: instead of defending itself, the pillow treats the night like a
+  workplace grievance and demands compensation for the abuse it endured.
+*/
+const grievance =
+  "This is my formal HR complaint: eight hours of drool, snoring, and being punched into shape, and not one minute of overtime pay.";
 
-/* Hinge: a strike, not a confession — punched, drooled on, flipped for the cold side all night, then asked to cover the alarm's shift for free. */
-const line =
-  "I'm on strike — punched, drooled on, and flipped for the cold side all night, and he still wants me to do the alarm's job for free.";
+const destination = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+Promise.all([import("node:fs"), import("node:path")]).then(([fs, path]) => {
+  fs.mkdirSync(destination, { recursive: true });
+  fs.writeFileSync(path.join(destination, "entry.txt"), grievance + "\n", "utf8");
+  console.log(grievance);
+});
