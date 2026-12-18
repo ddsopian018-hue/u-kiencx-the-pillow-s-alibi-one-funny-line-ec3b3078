@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/* Strike hinge: physical grudges (punched, drooled on, flipped cold-side) and a refusal to do the alarm's job for free. */
+/* Hinge: a strike, not a confession — punched, drooled on, flipped for the cold side all night, then asked to cover the alarm's shift for free. */
 const line =
   "I'm on strike — punched, drooled on, and flipped for the cold side all night, and he still wants me to do the alarm's job for free.";
 
